@@ -1,0 +1,86 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', "Noto Sans JP", sans-serif;
+    background-color: #F9FAFB;
+    color: #111827;
+}
+
+.stApp {
+    background-color: #F9FAFB;
+}
+
+/* ヘッダー透明化（開閉ボタンは維持） */
+header[data-testid="stHeader"] {
+    background-color: rgba(0,0,0,0) !important;
+}
+
+/* タイトルエリア */
+.main-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.main-caption {
+    font-size: 14px;
+    color: #6B7280;
+    margin-bottom: 32px;
+}
+
+/* ★謎の枠線を消すための精密なカードデザイン */
+.custom-card {
+    background-color: #FFFFFF;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+}
+
+/* メインボタン */
+.stButton > button {
+    /* background-colorの指定を削除し、Streamlitのテーマカラー(#4aaa69)を活かします */
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    /* ★滑らかなアニメーション設定 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    /* ★常に表示される美しい影（どんな色にも合う汎用シャドウ） */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15), 0 2px 4px -1px rgba(0, 0, 0, 0.1) !important; 
+}
+
+/* メインボタン（マウスホバー時） */
+.stButton > button:hover {
+    transform: translateY(-2px) !important; /* ★ホバー時に少し上に浮く */
+    /* ★浮いた分、影を広げて立体感を強調 */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1) !important; 
+    /* マウスを乗せた時に少しだけ明るくする効果 */
+    filter: brightness(1.05); 
+}
+
+/* セカンダリボタン（ダウンロードボタン） */
+div[data-testid="stDownloadButton"] > button {
+    background-color: #ffffff !important;
+    /* 文字や枠線の色もテーマカラーに合わせたい場合は color 指定を外します */
+    border: 1px solid #D1D5DB !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important; 
+}
+
+div[data-testid="stDownloadButton"] > button:hover {
+    background-color: #F9FAFB !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15), 0 2px 4px -1px rgba(0, 0, 0, 0.1) !important; 
+}
+
+/* メトリクス */
+[data-testid="stMetric"] {
+    background-color: #F9FAFB;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #F3F4F6;
+}
